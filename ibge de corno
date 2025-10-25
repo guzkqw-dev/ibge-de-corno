@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teste de Corno - confere se tu é chifrudo ou não</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+    body { background-color: #000; color: #fff; min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 20px; }
+    .container { background: #111; padding: 30px; border-radius: 20px; width: 100%; max-width: 400px; text-align: center; box-shadow: 0 0 20px rgba(255,255,255,0.1); }
+    h1 { margin-bottom: 10px; color: #fff; }
+    p { margin-bottom: 20px; font-size: 1rem; opacity: 0.85; }
+    input { width: 100%; padding: 10px; border-radius: 10px; border: 1px solid #444; background: #000; color: #fff; margin-bottom: 15px; font-size: 1rem; outline: none; }
+    button { width: 100%; padding: 10px; border-radius: 10px; border: none; background: #fff; color: #000; font-weight: 600; font-size: 1rem; cursor: pointer; transition: transform 0.1s ease, background 0.2s ease; }
+    button:hover { background: #ccc; }
+    button:active { transform: scale(0.95); background: #aaa; }
+    #resultado p { font-size: 1.5rem; margin-bottom: 10px; transition: all 0.3s ease; }
+    .boi { margin-top: 20px; }
+    .boi img { width: 100%; border-radius: 15px; border: 2px solid #fff; transition: transform 0.3s ease; }
+    .boi img:hover { transform: scale(1.05); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>IBGE de corno KKKKKKKK</h1>
+    <p>bo calcular a porcentagem de ce ta gaiudo</p>
+
+    <input type="text" id="nome" placeholder="põe teu nome aq">
+    <button id="descobrir">aperta sa bosta</button>
+
+    <div id="resultado">
+      <p id="porcentagem">0%</p>
+      <p id="legenda"></p>
+    </div>
+
+    <div class="boi">
+      <!-- Imagem externa -->
+      <img src="boi.jpg" alt="Foto do Boi" id="fotoBoi">
+    </div>
+  </div>
+
+  <script>
+    const legendas = [
+      "Hum, você não é corno 😔","Um pouquinho suspeito...","Algo leve no ar...","Ainda quase nada...",
+      "Pode ser só paranoia...","Fique de olho!","Nada muito sério ainda","Sinais pequenos...",
+      "Pode ficar atento","Tá começando a aparecer...","É, ainda tá tentando ter certeza","Cuidado amigão...",
+      "Algo pode estar rolando","Os sinais estão aumentando","Quase 15% hein","Fique ligado!",
+      "Se pá já tá chegando perto","Pode começar a desconfiar","Chifre tímido surgindo","Hum, algo está acontecendo...",
+      "Se liga, 20%","Tá subindo rápido","Olha as movimentações...","Cuidado com as surpresas","Quase 25%",
+      "Vai ficar esperto","Ainda dá pra se salvar","Se pá tá chegando metade","Atenção redobrada","Mais sinais surgindo",
+      "Se pá já tá nascendo os brotinho do chifre né amigão? KKKKKK","Tá subindo rápido hein","Quase metade","Cuidado amigão",
+      "Sinais moderados","Se liga nos detalhes","40% de alerta","Algo tá rolando","Mais suspeitas surgindo",
+      "Tá subindo demais","Se aproxima da metade","Quase 50%","Tá chegando lá","Se pá já tá nascendo brotinho",
+      "Quase na metade","Se liga amigão","50% – metade do chifre já aparecendo","Passou da metade","Sinais bem visíveis",
+      "Amigão, cuidado!","Mais alerta ainda","Quase 60%","Tá subindo rápido","Não dá pra ignorar","Sinais fortes",
+      "Cuidado amigão","Chifre quase batendo no telhado 😳","Segura aí amigão","Tá chegando perto","Sinais evidentes",
+      "Tá subindo rápido hein","Cuidado com as surpresas","Mais sinais surgindo","Chifre quase lá","Atenção redobrada",
+      "Quase batendo no teto","Amigão, tá fedendo!","Sinais muito visíveis","Tá quase explodindo","Cuidado amigão",
+      "Mais suspeitas ainda","Atenção máxima","Chifre subindo forte","Se aproxima da lua","Tá quase batendo na lua",
+      "Sinais altíssimos","Amigão, cuidado!","Tá fedendo a chifre forte!","Muito suspeito","Quase no limite",
+      "Chifre evidente","Se liga amigão","Tá quase explodindo","Pouco falta","Cuidado amigão","Risco altíssimo",
+      "Faltou pouco pra bater na lua 🌙","Chifre chegando lá","Muito sério","Cuidado máximo","Tá batendo forte",
+      "Quase 100%","Chifre prestes a bater","Não tem volta amigão","Atenção máxima","Vai explodir a qualquer momento",
+      "quando for passar na porta, baixa a cabeça pra nao ficar enganchado"
+    ];
+
+    const btn = document.getElementById('descobrir');
+    const porcentagemDisplay = document.getElementById('porcentagem');
+    const legendaDisplay = document.getElementById('legenda');
+    const nomeInput = document.getElementById('nome');
+
+    btn.addEventListener('click', () => {
+      const nome = nomeInput.value.trim();
+      if (!nome) {
+        legendaDisplay.textContent = "põe teu nome aí fresco";
+        porcentagemDisplay.textContent = "0%";
+        return;
+      }
+
+      let contador = 0;
+      const sorteio = setInterval(() => {
+        const aleatorio = Math.floor(Math.random() * 101);
+        porcentagemDisplay.style.transition = "all 0.07s ease-in-out";
+        porcentagemDisplay.textContent = aleatorio + "%";
+        legendaDisplay.textContent = "Sorteando...";
+        contador++;
+        if (contador > 25) {
+          clearInterval(sorteio);
+          const final = Math.floor(Math.random() * 101);
+          porcentagemDisplay.style.transition = "all 0.5s ease";
+          porcentagemDisplay.textContent = final + "%";
+          legendaDisplay.textContent = legendas[final];
+        }
+      }, 60);
+    });
+  </script>
+</body>
+</html>
